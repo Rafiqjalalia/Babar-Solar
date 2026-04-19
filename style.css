@@ -80,6 +80,17 @@ ul {
     font-size: 1.1rem;
 }
 
+.title-underline {
+    height: 3px;
+    width: 60px;
+    background-color: var(--accent-color);
+    margin-top: 10px;
+}
+
+.title-underline.center {
+    margin: 10px auto 0;
+}
+
 /* =========================================
    Buttons
    ========================================= */
@@ -145,15 +156,27 @@ ul {
     letter-spacing: 1px;
 }
 
-.nav-contact a {
-    font-weight: 600;
-    color: var(--primary-color);
-    font-size: 1.1rem;
-    transition: color 0.3s ease;
+.nav-links a {
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s;
 }
 
-.nav-contact a:hover {
+.nav-links a:hover {
     color: var(--accent-color);
+}
+
+.header-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+}
+
+@media(max-width: 768px) {
+
+    .nav-links,
+    .nav-contact {
+        display: none;
+    }
 }
 
 /* =========================================
@@ -162,11 +185,10 @@ ul {
 .hero-section {
     position: relative;
     background: url('https://images.unsplash.com/photo-1613145946115-46fdc538cb33?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-    height: 80vh;
-    min-height: 500px;
+    height: 85vh;
+    min-height: 550px;
     display: flex;
     align-items: center;
-    text-align: center;
 }
 
 .hero-overlay {
@@ -175,34 +197,304 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(27, 38, 59, 0.9) 0%, rgba(27, 38, 59, 0.6) 100%);
+    background: linear-gradient(90deg, rgba(27, 38, 59, 0.95) 0%, rgba(27, 38, 59, 0.7) 100%);
     z-index: 1;
 }
 
-.hero-content {
+.hero-content-wrapper {
     position: relative;
     z-index: 2;
+}
+
+.hero-content {
+    max-width: 600px;
     color: var(--bg-white);
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 3.5rem;
     color: var(--bg-white);
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
 }
 
 .hero-subtitle {
-    font-size: 1.4rem;
-    margin-bottom: 2.5rem;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
     color: #e0e0e0;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1.5rem;
+}
+
+.stat-num {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    font-weight: 700;
 }
 
 /* =========================================
-   Advanced Calculator Section
+   About Us Section
+   ========================================= */
+.about-section {
+    padding: 5rem 0;
+}
+
+.about-grid {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image,
+.about-text {
+    flex: 1;
+}
+
+.about-img-placeholder {
+    background: linear-gradient(135deg, var(--primary-color), #2d3b54);
+    height: 400px;
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--bg-white);
+    text-align: center;
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+}
+
+.about-img-placeholder i {
+    font-size: 5rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+}
+
+.about-text p {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.about-list {
+    margin-top: 2rem;
+}
+
+.about-list li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.about-list i {
+    color: var(--accent-color);
+    font-size: 1.3rem;
+}
+
+@media(max-width: 900px) {
+    .about-grid {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   Services Section
+   ========================================= */
+.services-section {
+    padding: 5rem 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--bg-white);
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 214, 10, 0.1);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    margin: 0 auto 1.5rem;
+}
+
+.service-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.service-link {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.service-link i {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.service-link:hover i {
+    transform: translateX(5px);
+}
+
+/* =========================================
+   Videos Section
+   ========================================= */
+.videos-section {
+    padding: 5rem 0;
+}
+
+.video-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   Solar Packages
+   ========================================= */
+.solutions-section {
+    padding: 5rem 0;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.package-card {
+    background: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: 1px solid #efefef;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+}
+
+.pkg-header {
+    background: var(--bg-light);
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #efefef;
+}
+
+.pkg-header h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+}
+
+.pkg-body {
+    padding: 2rem;
+}
+
+.pkg-body ul li {
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.pkg-body ul i {
+    color: #25D366;
+    /* Green check */
+}
+
+.pkg-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 30px;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    transition: all 0.3s;
+}
+
+.pkg-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-white);
+}
+
+.featured {
+    border: 2px solid var(--primary-color);
+    transform: scale(1.05);
+    /* Make it stand out slightly */
+}
+
+.featured:hover {
+    transform: scale(1.05) translateY(-5px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--accent-color);
+    color: var(--primary-color);
+    text-align: center;
+    font-weight: 700;
+    padding: 5px 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.featured-btn {
+    background: var(--primary-color);
+    color: var(--bg-white);
+}
+
+/* =========================================
+   Advanced Calculator Section (EXISTING)
    ========================================= */
 .calculator-section {
     padding: 5rem 0;
@@ -284,13 +576,11 @@ ul {
     min-width: 20px;
 }
 
-/* Sticky Right Column - Live Estimate */
 .sticky-card {
     position: sticky;
     top: 100px;
 }
 
-/* Live Estimate Glassmorphism */
 .live-estimate-card {
     background: linear-gradient(145deg, #1B263B, #2d3b54);
     padding: 2.5rem;
@@ -354,7 +644,7 @@ ul {
 }
 
 /* =========================================
-   Inventory Table
+   Inventory Table (EXISTING)
    ========================================= */
 .inventory-section {
     padding: 5rem 0;
@@ -411,76 +701,51 @@ ul {
 }
 
 /* =========================================
-   Trust & Proof
+   FAQs Section
    ========================================= */
-.trust-section {
+.faqs-section {
     padding: 5rem 0;
 }
 
-.partnership-banner {
-    background-color: var(--primary-color);
-    color: var(--bg-white);
-    border-radius: var(--border-radius);
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 3rem;
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-.partnership-banner i {
-    font-size: 3.5rem;
-    color: var(--accent-color);
-}
-
-.partnership-banner h3 {
-    color: var(--bg-white);
-    font-size: 1.5rem;
-    margin-bottom: 0.3rem;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 3rem;
-}
-
-.gallery-item {
-    height: 250px;
-    border-radius: var(--border-radius);
-    background-size: cover;
-    background-position: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.knox-cert {
-    background: linear-gradient(135deg, #1B263B, #302b63, #24243e);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.cert-overlay h4 {
-    color: var(--accent-color);
-    background: rgba(0, 0, 0, 0.5);
-    padding: 10px 20px;
+.faq-item {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
     border-radius: 8px;
-    margin-bottom: 5px;
+    overflow: hidden;
+    background: var(--bg-white);
 }
 
-.cert-overlay p {
-    color: white;
-    font-size: 0.8rem;
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 20px 20px;
+    color: var(--text-muted);
 }
 
 /* =========================================
-   Location Section
+   Location & Footer (EXISTING)
    ========================================= */
 .location-section {
-    padding: 3rem 0 5rem;
+    padding: 3rem 0;
 }
 
 .map-wrapper {
@@ -489,9 +754,6 @@ ul {
     box-shadow: var(--box-shadow);
 }
 
-/* =========================================
-   Footer
-   ========================================= */
 .main-footer {
     background-color: var(--primary-color);
     color: var(--bg-white);
@@ -553,9 +815,6 @@ ul {
     font-size: 0.9rem;
 }
 
-/* =========================================
-   Floating WhatsApp
-   ========================================= */
 .floating-whatsapp {
     position: fixed;
     bottom: 30px;
@@ -579,9 +838,7 @@ ul {
     color: white;
 }
 
-/* =========================================
-   Responsive Design
-   ========================================= */
+/* Responsive adjustments */
 @media (max-width: 992px) {
     .calc-wrapper {
         grid-template-columns: 1fr;
@@ -592,14 +849,14 @@ ul {
         margin-top: 1rem;
     }
 
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .featured {
+        transform: scale(1);
     }
 }
 
 @media (max-width: 768px) {
     .hero-title {
-        font-size: 2.8rem;
+        font-size: 2.2rem;
     }
 
     .appliance-grid {
@@ -613,10 +870,6 @@ ul {
 
     .footer-col p {
         justify-content: center;
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1fr;
     }
 }
 
